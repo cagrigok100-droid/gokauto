@@ -299,7 +299,9 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
 @media(max-width:860px){.mapf{aspect-ratio:4/3}.map figcaption .btn{width:100%;justify-content:center}}
 
 /* little car driving in place under the logo */
-.drive{position:relative;width:min(21cqi,136px);height:auto;margin-top:clamp(10px,3cqi,26px);overflow:visible}
+.drive{position:relative;width:min(21cqi,136px);height:auto;margin-top:clamp(22px,6cqi,48px);overflow:visible}
+.mark{--dx:min(13.4cqi,99px)}.lock,.drive{translate:var(--dx) 0}
+@media(max-width:860px){.mark{--dx:0px}}
 .drive .shell,.drive .glass,.drive .line{fill:none;stroke:#cbd5e1;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
 .drive .glass{fill:rgba(203,213,225,.08);stroke-width:2}
 .drive .line{stroke:var(--red);stroke-width:2;opacity:.85}
@@ -526,7 +528,7 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
  <a class="maps" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Yol tarifi</a>
 </nav>
 
-<script type="module" src="js/intro.js?v=2"></script>
+<script type="module" src="js/intro.js?v=3"></script>
 <script>
 {
 const WA='905492361141',MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Gök Auto, Galericiler Sitesi 11/D, Osmaniye');
