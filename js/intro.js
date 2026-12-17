@@ -6,6 +6,35 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,d)=>cl((t-a)/d),
  eo=x=>x===1?1:1-Math.pow(2,-10*x),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ei=x=>x*x*x,lerp=(a,b,k)=>a+(b-a)*k;
 let stop=true,tok=0,T=null,ready=null;
 const MOVE=380,HOLD=400,STEP=MOVE+HOLD,A0=450,N=B.length,LAST=A0+(N-1)*STEP,CV=LAST+180,CVD=750,EM=CV+600,TX=EM+380,LIFT=EM+1650,END=LIFT+650;
+
+// ---- sound: synthesized in the browser (no files). whooshes as logos swing past, a low rumble for the final emblem.
+const SND={ctx:null,out:null,noise:null,muted:false};
+try{SND.muted=localStorage.getItem('gk-snd')==='0'}catch(e){}
+const actx=()=>{if(SND.ctx)return SND.ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+ const c=new C(),comp=c.createDynamicsCompressor(),g=c.createGain();comp.threshold.value=-18;comp.ratio.value=4;g.gain.value=.55;comp.connect(g);g.connect(c.destination);
+ const len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ SND.ctx=c;SND.out=comp;SND.noise=b;return c};
+const live=()=>{const c=SND.ctx;return c&&c.state==='running'&&!SND.muted};
+const noiseSrc=(c)=>{const n=c.createBufferSource();n.buffer=SND.noise;n.loop=true;n.loopStart=Math.random();return n};
+const whoosh=(dur=.5,lvl=.22,lo=350,hi=2400,pan=true)=>{if(!live())return;const c=SND.ctx,t=c.currentTime;
+ const n=noiseSrc(c),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.Q.value=1.1;
+ bp.frequency.setValueAtTime(lo,t);bp.frequency.exponentialRampToValueAtTime(hi,t+dur*.45);bp.frequency.exponentialRampToValueAtTime(lo*1.4,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(lvl,t+dur*.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ let node=g;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.setValueAtTime(.7,t);p.pan.linearRampToValueAtTime(-.7,t+dur);g.connect(p);node=p}
+ n.connect(bp);bp.connect(g);node.connect(SND.out);n.start(t);n.stop(t+dur+.05)};
+const rumble=()=>{if(!live())return;const c=SND.ctx,t=c.currentTime,D=1.6;
+ // filtered noise swell
+ const n=noiseSrc(c),lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(90,t);lp.frequency.exponentialRampToValueAtTime(420,t+.25);lp.frequency.exponentialRampToValueAtTime(70,t+D);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.18);g.gain.exponentialRampToValueAtTime(.0001,t+D);n.connect(lp);lp.connect(g);g.connect(SND.out);n.start(t);n.stop(t+D+.05);
+ // sub drop
+ const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(38,t+.9);
+ og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.5,t+.03);og.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(og);og.connect(SND.out);o.start(t);o.stop(t+1.25);
+ // airy tail
+ setTimeout(()=>whoosh(.9,.08,250,1100,false),60)};
+const sndBtn=()=>{const b=$('isnd');if(!b)return;const on=live();b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Sesi kapat':'Sesi aç';b.classList.toggle('off',!on)};
+const sndToggle=()=>{const c=actx();if(!c)return;
+ if(c.state!=='running'||SND.muted){SND.muted=false;c.resume().then(sndBtn,sndBtn)}else{SND.muted=true;sndBtn()}
+ try{localStorage.setItem('gk-snd',SND.muted?'0':'1')}catch(e){}sndBtn()};
 const end=()=>{stop=true;try{sessionStorage.setItem('gk-intro','1')}catch(e){}H.classList.remove('intro');if(T)T.r.setAnimationLoop(null)};
 
 async function setup(){
@@ -85,6 +114,8 @@ const run=async()=>{
  try{ready=ready||setup();await ready}catch(e){console.warn(e);ready=null;end();return}
  if(!ok())return;
  window.gkIntro=2;T.fit();
+ {const c=actx();if(c&&c.state!=='running'&&!SND.muted)c.resume().then(sndBtn,sndBtn);sndBtn();setTimeout(sndBtn,300)}
+ const cues=[[0,()=>whoosh(.55,.16)]];for(let i=1;i<N;i++)cues.push([A0+(i-1)*STEP+HOLD-40,()=>whoosh(.5,.2)]);cues.push([CV+80,()=>whoosh(.85,.24,220,1800)],[EM+260,rumble]);let cue=0;
  const bn=$('ibn'),L=$('ilogo');let last=-1;
  I.querySelector('.iline b').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:LIFT,fill:'both'});
  $('ic').animate([{opacity:0},{opacity:1}],{duration:500,fill:'both'});
@@ -93,6 +124,7 @@ const run=async()=>{
  T.r.setAnimationLoop(()=>{
   if(!ok()){T.r.setAnimationLoop(null);return}
   const t=performance.now()-t0,i=frame(t);
+  while(cue<cues.length&&t>=cues[cue][0]){cues[cue][1]();cue++}
   if(i!==last&&t<CV){last=i;bn.textContent=B[i][0];bn.animate([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})}
   if(t>=CV&&last!==99){last=99;bn.animate([{opacity:1},{opacity:0}],{duration:200,fill:'both'});
    $('iflash').animate([{opacity:0,transform:'scaleX(.2)'},{opacity:1,offset:.3},{opacity:0,transform:'scaleX(1.3)'}],{duration:800,delay:CVD-240,easing:'ease-out',fill:'both'})}
@@ -105,6 +137,7 @@ const run=async()=>{
  L.dataset.on='';
 };
 $('iskip').addEventListener('click',end);
+$('isnd')&&$('isnd').addEventListener('click',sndToggle);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('intro'))end()});
 document.querySelector('.replay').addEventListener('click',run);
 if(H.classList.contains('intro'))run();
