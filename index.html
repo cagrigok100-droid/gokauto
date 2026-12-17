@@ -186,7 +186,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 
 /* intro */
 html.intro,html.intro body{overflow:hidden}
-.intro [data-enter]>*,.intro .mark::after{animation:none;opacity:0}
+.intro [data-enter]>*{animation:none;opacity:0}
 #intro{position:fixed;inset:0;z-index:100;background:#0b1118;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .intro #intro{display:flex}
 #intro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 70%)}
@@ -214,18 +214,21 @@ html.intro,html.intro body{overflow:hidden}
 .ls::before,.ls::after{content:"";width:28px;height:2px;background:#dc2626}
 
 /* brand lockup */
-.mark{position:relative;aspect-ratio:4/3;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(120% 90% at 50% 40%,#2a3647,#141c27 70%);border:1px solid rgba(255,255,255,.08);border-bottom:0;border-radius:6px 6px 0 0;overflow:hidden;color:#f1f5f9}
-.mark::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 2.4s .9s var(--ease) both}
-@keyframes sheen{to{transform:translateX(100%)}}
+.mark{position:relative;aspect-ratio:4/3;display:grid;place-items:center;align-content:center;color:#f1f5f9;isolation:isolate}
+.mark::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(148,163,184,.20),rgba(71,85,105,.10) 55%,transparent 100%);pointer-events:none}
+.lock{--sh:-60%;transform:translate3d(0,var(--ly,0px),0);will-change:transform;
+ background:linear-gradient(105deg,#aeb9c6 0%,#e6ebf1 38%,#ffffff 48%,#ffffff 52%,#e6ebf1 62%,#aeb9c6 100%);background-size:260% 100%;background-position:var(--sh) 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ filter:drop-shadow(0 14px 22px rgba(2,6,23,.55)) drop-shadow(0 2px 2px rgba(2,6,23,.35))}
 .lock{display:flex;flex-direction:column;align-items:center;gap:.1em;font-size:clamp(52px,7.4vw,104px);line-height:1}
 .lk-g{font:800 1em/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em}
-.lock svg{width:2.6em;height:auto;margin:.06em 0 .02em;color:#e2e8f0}
+.lock svg{width:2.6em;height:auto;margin:.06em 0 .02em}
 .lk-a{font:italic 700 1.28em/1 Tinos,"Times New Roman",serif;letter-spacing:.02em}
 .mark-cap{position:relative;margin:0;padding-inline:16px;color:#94a3b8;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
 .logo{gap:10px}.logo svg{width:44px;height:20px;color:#ef4444}
 .logo span i,.ibar span i{font:italic 700 1.12em Tinos,"Times New Roman",serif;letter-spacing:.02em}
 .ibar svg{width:40px;height:18px;color:#ef4444}
-@media(max-width:860px){.mark{aspect-ratio:auto;padding:clamp(40px,10vw,64px) 16px;margin-inline:calc(-1*max(5vw,16px));border-radius:0;border-inline:0}.lock{font-size:clamp(44px,13vw,96px)}.mark-cap{font-size:12px;letter-spacing:.1em;text-align:center}}
+@media(max-width:860px){.mark{aspect-ratio:auto;padding:clamp(48px,12vw,72px) 16px;margin-inline:calc(-1*max(5vw,16px))}.mark::before{inset:0}.lock{font-size:clamp(44px,13vw,96px)}.mark-cap{font-size:12px;letter-spacing:.1em;text-align:center}}
 /* about */
 .about h2{max-width:22ch}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,4vw,48px) 0 0;border-top:1px solid var(--line)}
@@ -240,7 +243,7 @@ html.intro,html.intro body{overflow:hidden}
 /* scroll reveal */
 .sr{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .sr.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}.mark::after{display:none}}
+@media(prefers-reduced-motion:reduce){.sr{opacity:1;transform:none;transition:none}}
 
 /* stat rings */
 .stats .rs dt{position:relative;width:clamp(128px,13vw,156px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(28px,2.9vw,38px);line-height:1;letter-spacing:-.03em}
@@ -322,8 +325,8 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
   </div>
   <div data-enter>
    <div class="mark" role="img" aria-label="Gök Auto logosu">
-    <div class="lock"><span class="lk-g">GÖK</span><svg viewBox="-142 -66 284 130" aria-hidden="true"><g fill="currentColor"><g><path d="M-138.0,-61.0 L-133.7,-53.8 L-128.8,-47.5 L-123.6,-41.5 L-118.3,-35.9 L-112.9,-30.7 L-107.4,-25.7 L-101.7,-21.2 L-96.0,-16.9 L-90.1,-13.0 L-84.2,-9.4 L-78.1,-6.2 L-72.0,-3.3 L-65.7,-0.8 L-59.4,1.3 L-53.0,3.2 L-46.6,4.6 L-40.1,5.7 L-33.5,6.4 L-32.5,-4.4 L-38.6,-5.1 L-44.5,-6.1 L-50.5,-7.4 L-56.3,-8.9 L-62.2,-10.8 L-68.0,-12.9 L-73.8,-15.3 L-79.6,-18.0 L-85.4,-21.0 L-91.1,-24.3 L-96.9,-27.9 L-102.6,-31.8 L-108.4,-36.0 L-114.1,-40.6 L-119.9,-45.4 L-125.7,-50.5 L-131.5,-55.8 L-138.0,-61.0 Z"/><path d="M-126.0,-33.0 L-122.0,-27.2 L-117.4,-22.1 L-112.6,-17.4 L-107.7,-13.1 L-102.7,-9.0 L-97.6,-5.3 L-92.4,-1.9 L-87.1,1.2 L-81.7,4.0 L-76.2,6.5 L-70.7,8.7 L-65.0,10.6 L-59.3,12.1 L-53.5,13.3 L-47.7,14.2 L-41.8,14.7 L-35.8,15.0 L-29.8,14.9 L-30.2,5.1 L-35.7,5.2 L-41.1,5.0 L-46.6,4.5 L-51.9,3.8 L-57.2,2.9 L-62.5,1.7 L-67.8,0.2 L-73.1,-1.6 L-78.3,-3.5 L-83.5,-5.8 L-88.7,-8.3 L-93.9,-11.1 L-99.1,-14.2 L-104.4,-17.6 L-109.6,-21.2 L-114.8,-25.0 L-120.2,-29.1 L-126.0,-33.0 Z"/><path d="M-110.0,-10.0 L-106.3,-5.4 L-102.1,-1.5 L-97.8,2.0 L-93.4,5.3 L-88.9,8.3 L-84.4,11.1 L-79.8,13.5 L-75.2,15.8 L-70.5,17.7 L-65.7,19.4 L-60.9,20.9 L-56.1,22.0 L-51.2,22.9 L-46.3,23.5 L-41.4,23.9 L-36.5,24.0 L-31.5,23.8 L-26.5,23.3 L-27.5,14.7 L-32.1,15.1 L-36.6,15.3 L-41.1,15.3 L-45.6,15.1 L-50.1,14.6 L-54.6,14.0 L-59.1,13.1 L-63.5,12.1 L-68.0,10.8 L-72.5,9.3 L-77.1,7.6 L-81.6,5.6 L-86.2,3.5 L-90.8,1.1 L-95.4,-1.5 L-100.1,-4.3 L-104.8,-7.3 L-110.0,-10.0 Z"/></g><g transform="scale(-1,1)"><path d="M-138.0,-61.0 L-133.7,-53.8 L-128.8,-47.5 L-123.6,-41.5 L-118.3,-35.9 L-112.9,-30.7 L-107.4,-25.7 L-101.7,-21.2 L-96.0,-16.9 L-90.1,-13.0 L-84.2,-9.4 L-78.1,-6.2 L-72.0,-3.3 L-65.7,-0.8 L-59.4,1.3 L-53.0,3.2 L-46.6,4.6 L-40.1,5.7 L-33.5,6.4 L-32.5,-4.4 L-38.6,-5.1 L-44.5,-6.1 L-50.5,-7.4 L-56.3,-8.9 L-62.2,-10.8 L-68.0,-12.9 L-73.8,-15.3 L-79.6,-18.0 L-85.4,-21.0 L-91.1,-24.3 L-96.9,-27.9 L-102.6,-31.8 L-108.4,-36.0 L-114.1,-40.6 L-119.9,-45.4 L-125.7,-50.5 L-131.5,-55.8 L-138.0,-61.0 Z"/><path d="M-126.0,-33.0 L-122.0,-27.2 L-117.4,-22.1 L-112.6,-17.4 L-107.7,-13.1 L-102.7,-9.0 L-97.6,-5.3 L-92.4,-1.9 L-87.1,1.2 L-81.7,4.0 L-76.2,6.5 L-70.7,8.7 L-65.0,10.6 L-59.3,12.1 L-53.5,13.3 L-47.7,14.2 L-41.8,14.7 L-35.8,15.0 L-29.8,14.9 L-30.2,5.1 L-35.7,5.2 L-41.1,5.0 L-46.6,4.5 L-51.9,3.8 L-57.2,2.9 L-62.5,1.7 L-67.8,0.2 L-73.1,-1.6 L-78.3,-3.5 L-83.5,-5.8 L-88.7,-8.3 L-93.9,-11.1 L-99.1,-14.2 L-104.4,-17.6 L-109.6,-21.2 L-114.8,-25.0 L-120.2,-29.1 L-126.0,-33.0 Z"/><path d="M-110.0,-10.0 L-106.3,-5.4 L-102.1,-1.5 L-97.8,2.0 L-93.4,5.3 L-88.9,8.3 L-84.4,11.1 L-79.8,13.5 L-75.2,15.8 L-70.5,17.7 L-65.7,19.4 L-60.9,20.9 L-56.1,22.0 L-51.2,22.9 L-46.3,23.5 L-41.4,23.9 L-36.5,24.0 L-31.5,23.8 L-26.5,23.3 L-27.5,14.7 L-32.1,15.1 L-36.6,15.3 L-41.1,15.3 L-45.6,15.1 L-50.1,14.6 L-54.6,14.0 L-59.1,13.1 L-63.5,12.1 L-68.0,10.8 L-72.5,9.3 L-77.1,7.6 L-81.6,5.6 L-86.2,3.5 L-90.8,1.1 L-95.4,-1.5 L-100.1,-4.3 L-104.8,-7.3 L-110.0,-10.0 Z"/></g><path d="M-37,-1 L-22,-1 L0,40 L22,-1 L37,-1 L0,62 Z"/></g></svg><span class="lk-a">AUTO</span></div>
-    <p class="mark-cap">Galericiler Sitesi 11/D · Osmaniye</p>
+    <div class="lock"><span class="lk-g">GÖK</span><svg viewBox="-142 -66 284 130" aria-hidden="true"><defs><linearGradient id="lkg" gradientUnits="userSpaceOnUse" x1="-142" y1="0" x2="142" y2="0"><stop offset="0" stop-color="#aeb9c6"/><stop offset=".42" stop-color="#e6ebf1"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".58" stop-color="#e6ebf1"/><stop offset="1" stop-color="#aeb9c6"/></linearGradient></defs><g fill="url(#lkg)"><g><path d="M-138.0,-61.0 L-133.7,-53.8 L-128.8,-47.5 L-123.6,-41.5 L-118.3,-35.9 L-112.9,-30.7 L-107.4,-25.7 L-101.7,-21.2 L-96.0,-16.9 L-90.1,-13.0 L-84.2,-9.4 L-78.1,-6.2 L-72.0,-3.3 L-65.7,-0.8 L-59.4,1.3 L-53.0,3.2 L-46.6,4.6 L-40.1,5.7 L-33.5,6.4 L-32.5,-4.4 L-38.6,-5.1 L-44.5,-6.1 L-50.5,-7.4 L-56.3,-8.9 L-62.2,-10.8 L-68.0,-12.9 L-73.8,-15.3 L-79.6,-18.0 L-85.4,-21.0 L-91.1,-24.3 L-96.9,-27.9 L-102.6,-31.8 L-108.4,-36.0 L-114.1,-40.6 L-119.9,-45.4 L-125.7,-50.5 L-131.5,-55.8 L-138.0,-61.0 Z"/><path d="M-126.0,-33.0 L-122.0,-27.2 L-117.4,-22.1 L-112.6,-17.4 L-107.7,-13.1 L-102.7,-9.0 L-97.6,-5.3 L-92.4,-1.9 L-87.1,1.2 L-81.7,4.0 L-76.2,6.5 L-70.7,8.7 L-65.0,10.6 L-59.3,12.1 L-53.5,13.3 L-47.7,14.2 L-41.8,14.7 L-35.8,15.0 L-29.8,14.9 L-30.2,5.1 L-35.7,5.2 L-41.1,5.0 L-46.6,4.5 L-51.9,3.8 L-57.2,2.9 L-62.5,1.7 L-67.8,0.2 L-73.1,-1.6 L-78.3,-3.5 L-83.5,-5.8 L-88.7,-8.3 L-93.9,-11.1 L-99.1,-14.2 L-104.4,-17.6 L-109.6,-21.2 L-114.8,-25.0 L-120.2,-29.1 L-126.0,-33.0 Z"/><path d="M-110.0,-10.0 L-106.3,-5.4 L-102.1,-1.5 L-97.8,2.0 L-93.4,5.3 L-88.9,8.3 L-84.4,11.1 L-79.8,13.5 L-75.2,15.8 L-70.5,17.7 L-65.7,19.4 L-60.9,20.9 L-56.1,22.0 L-51.2,22.9 L-46.3,23.5 L-41.4,23.9 L-36.5,24.0 L-31.5,23.8 L-26.5,23.3 L-27.5,14.7 L-32.1,15.1 L-36.6,15.3 L-41.1,15.3 L-45.6,15.1 L-50.1,14.6 L-54.6,14.0 L-59.1,13.1 L-63.5,12.1 L-68.0,10.8 L-72.5,9.3 L-77.1,7.6 L-81.6,5.6 L-86.2,3.5 L-90.8,1.1 L-95.4,-1.5 L-100.1,-4.3 L-104.8,-7.3 L-110.0,-10.0 Z"/></g><g transform="scale(-1,1)"><path d="M-138.0,-61.0 L-133.7,-53.8 L-128.8,-47.5 L-123.6,-41.5 L-118.3,-35.9 L-112.9,-30.7 L-107.4,-25.7 L-101.7,-21.2 L-96.0,-16.9 L-90.1,-13.0 L-84.2,-9.4 L-78.1,-6.2 L-72.0,-3.3 L-65.7,-0.8 L-59.4,1.3 L-53.0,3.2 L-46.6,4.6 L-40.1,5.7 L-33.5,6.4 L-32.5,-4.4 L-38.6,-5.1 L-44.5,-6.1 L-50.5,-7.4 L-56.3,-8.9 L-62.2,-10.8 L-68.0,-12.9 L-73.8,-15.3 L-79.6,-18.0 L-85.4,-21.0 L-91.1,-24.3 L-96.9,-27.9 L-102.6,-31.8 L-108.4,-36.0 L-114.1,-40.6 L-119.9,-45.4 L-125.7,-50.5 L-131.5,-55.8 L-138.0,-61.0 Z"/><path d="M-126.0,-33.0 L-122.0,-27.2 L-117.4,-22.1 L-112.6,-17.4 L-107.7,-13.1 L-102.7,-9.0 L-97.6,-5.3 L-92.4,-1.9 L-87.1,1.2 L-81.7,4.0 L-76.2,6.5 L-70.7,8.7 L-65.0,10.6 L-59.3,12.1 L-53.5,13.3 L-47.7,14.2 L-41.8,14.7 L-35.8,15.0 L-29.8,14.9 L-30.2,5.1 L-35.7,5.2 L-41.1,5.0 L-46.6,4.5 L-51.9,3.8 L-57.2,2.9 L-62.5,1.7 L-67.8,0.2 L-73.1,-1.6 L-78.3,-3.5 L-83.5,-5.8 L-88.7,-8.3 L-93.9,-11.1 L-99.1,-14.2 L-104.4,-17.6 L-109.6,-21.2 L-114.8,-25.0 L-120.2,-29.1 L-126.0,-33.0 Z"/><path d="M-110.0,-10.0 L-106.3,-5.4 L-102.1,-1.5 L-97.8,2.0 L-93.4,5.3 L-88.9,8.3 L-84.4,11.1 L-79.8,13.5 L-75.2,15.8 L-70.5,17.7 L-65.7,19.4 L-60.9,20.9 L-56.1,22.0 L-51.2,22.9 L-46.3,23.5 L-41.4,23.9 L-36.5,24.0 L-31.5,23.8 L-26.5,23.3 L-27.5,14.7 L-32.1,15.1 L-36.6,15.3 L-41.1,15.3 L-45.6,15.1 L-50.1,14.6 L-54.6,14.0 L-59.1,13.1 L-63.5,12.1 L-68.0,10.8 L-72.5,9.3 L-77.1,7.6 L-81.6,5.6 L-86.2,3.5 L-90.8,1.1 L-95.4,-1.5 L-100.1,-4.3 L-104.8,-7.3 L-110.0,-10.0 Z"/></g><path d="M-37,-1 L-22,-1 L0,40 L22,-1 L37,-1 L0,62 Z"/></g></svg><span class="lk-a">AUTO</span></div>
+    
    </div>
   </div>
  </div>
@@ -581,6 +584,25 @@ if(box&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionOb
   setTimeout(()=>{const t1=performance.now();const f=now=>{const k=Math.min(1,(now-t1)/D);show(ease(k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},250)
  },{rootMargin:'0px 0px -15% 0px'});
  io.observe(box);
+}
+}
+</script>
+<script>
+{ // sun glint across the hero logo, driven by scroll
+const L=document.querySelector('.lock'),G=document.getElementById('lkg'),M=document.querySelector('.mark');
+if(L&&G&&M){
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // background-size 260%: position 100% puts the band left of the text, 0% puts it right
+ const pos=k=>{L.style.setProperty('--sh',(115-k*130)+'%');G.setAttribute('gradientTransform','translate('+(-400+k*800)+' 0)')};
+ if(still){pos(.5)}else{
+  let cur=0,tgt=0,raf=0,last=scrollY;
+  const tick=()=>{cur+=(tgt-cur)*.12;pos(((cur%1)+1)%1);L.style.setProperty('--ly',(Math.min(scrollY,700)*.12).toFixed(1)+'px');if(Math.abs(tgt-cur)>.001)raf=requestAnimationFrame(tick);else raf=0};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  addEventListener('scroll',()=>{const d=scrollY-last;last=scrollY;if(scrollY<M.offsetTop+M.offsetHeight+200){tgt+=d/520;go()}},{passive:true});
+  pos(0);
+  const intro=()=>{tgt=cur+1;go()}; // one sweep when the page appears
+  if(document.documentElement.classList.contains('intro')){const mo=new MutationObserver(()=>{if(!document.documentElement.classList.contains('intro')){mo.disconnect();setTimeout(intro,500)}});mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}else setTimeout(intro,900);
+ }
 }
 }
 </script>
