@@ -272,6 +272,23 @@ html.intro,html.intro body{overflow:hidden}
 /* brand emblem in listing titles */
 .car h3{display:flex;align-items:center;gap:10px}
 .car h3 .bl{width:44px;height:44px;flex:none;margin:-6px -2px -6px -6px;filter:drop-shadow(0 2px 3px rgba(15,23,42,.25))}
+
+/* section labels: make each new topic obvious */
+.sk{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--red);color:#fff;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 6px 18px -8px rgba(220,38,38,.7)}
+.sk svg{width:16px;height:16px;flex:none}
+.sk+h2{position:relative;padding-bottom:18px;font-size:clamp(34px,4.8vw,56px);letter-spacing:-.025em}
+.sk+h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:5px;border-radius:3px;background:var(--red)}
+main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line)}
+@media(max-width:600px){.sk{font-size:12px;padding:6px 12px 6px 9px}.sk+h2{font-size:clamp(27px,8vw,34px);padding-bottom:14px}.sk+h2::after{width:56px;height:4px}}
+/* map */
+.map{grid-column:1/-1;margin:clamp(8px,2vw,20px) 0 0}
+.mapf{position:relative;aspect-ratio:21/8;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#e2e8f0,#cbd5e1)}
+.mapf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+.mapx{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#334155;font-weight:600}
+.mapx svg{width:40px;height:40px;color:var(--red)}
+.map figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:14px;color:var(--mute)}
+.map .btn{display:inline-flex;align-items:center;gap:8px}.map .btn svg{width:18px;height:18px}
+@media(max-width:860px){.mapf{aspect-ratio:4/3}.map figcaption .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -314,7 +331,7 @@ html.intro,html.intro body{overflow:hidden}
 
 <section class="band about" id="hakkimizda">
  <div class="wrap">
-  <h2>Sekiz yıldır Osmaniye’de araç alıp satıyoruz</h2>
+  <p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Hakkımızda</p><h2>Sekiz yıldır Osmaniye’de araç alıp satıyoruz</h2>
   <dl class="stats">
    <div class="rs"><dt class="num"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" pathLength="100"/></svg><span><b class="cnt" data-to="8">8</b>+</span></dt><dd>yıllık tecrübe</dd></div>
    <div class="rs"><dt class="num"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" pathLength="100"/></svg><span><b class="cnt" data-to="400">400</b>+</span></dt><dd>araç sattık</dd></div>
@@ -330,7 +347,7 @@ html.intro,html.intro body{overflow:hidden}
 <section class="band" id="araclar">
  <div class="wrap">
   <div class="head">
-   <div><h2>Stoktaki araçlar</h2><p class="lead">Süzün, en fazla üç aracı karşılaştırın, beğendiğinizi tek dokunuşla WhatsApp'tan sorun.</p></div>
+   <div><p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-5h12l2 5v4H4z"/><circle cx="8" cy="14.5" r=".8" fill="currentColor"/><circle cx="16" cy="14.5" r=".8" fill="currentColor"/></svg>Araçlar</p><h2>Stoktaki araçlar</h2><p class="lead">Süzün, en fazla üç aracı karşılaştırın, beğendiğinizi tek dokunuşla WhatsApp'tan sorun.</p></div>
   </div>
   <div class="filters">
    <div class="q"><label for="q">Ara</label><input id="q" type="search" placeholder="Marka, model ya da paket"></div>
@@ -352,7 +369,7 @@ html.intro,html.intro body{overflow:hidden}
 <section class="band alt visit" id="ziyaret">
  <div class="wrap">
   <div>
-   <h2>Galeriye gelin</h2>
+   <p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Konum ve iletişim</p><h2>Galeriye gelin</h2>
    <a class="moment" id="addr" href="#">Galericiler Sitesi, Şirinevler</a>
    <p class="lead">Aracı görmeye gelmeden önce arayın; anahtarı hazırlayalım, test sürüşü için zaman ayıralım.</p>
   </div>
@@ -365,12 +382,17 @@ html.intro,html.intro body{overflow:hidden}
    <div><dt>İlanlar</dt><dd><a href="https://gokauto.sahibinden.com/">gokauto.sahibinden.com</a></dd></div>
    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/gokauto/">@gokauto</a></dd></div>
   </dl>
+  <figure class="map">
+   <div class="mapf"><iframe title="Gök Auto konumu, Google Haritalar" src="https://maps.google.com/maps?q=G%C3%B6k%20Auto%2C%20Galericiler%20Sitesi%2011%2FD%2C%20%C5%9Eirinevler%2C%20Osmaniye&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="mapx" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Galericiler Sitesi 11/D, Osmaniye</span></div></div>
+   <figcaption><span>Şirinevler Mah. 11040. Sk. Galericiler Sitesi No: 11/D, Merkez / Osmaniye</span><a class="btn maps" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Yol tarifi al</a></figcaption>
+  </figure>
  </div>
 </section>
 
 <section class="band svc" id="hizmetler">
  <div class="wrap">
-  <div><h2>Alırken de satarken de</h2><p class="lead">Araç alım-satımında evrak, ekspertiz ve kredi işlerini sizinle birlikte yürütüyoruz.</p></div>
+  <div><p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Hizmetler</p><h2>Alırken de satarken de</h2><p class="lead">Araç alım-satımında evrak, ekspertiz ve kredi işlerini sizinle birlikte yürütüyoruz.</p></div>
   <div class="rows">
    <div><h3>Takas</h3><p>Aracınızı galeride değerlendirip yeni aracın fiyatından düşüyoruz.</p></div>
    <div><h3>Taşıt kredisi</h3><p>Başvurunuzu bankalarla birlikte hazırlıyoruz; aşağıdan taksiti önceden hesaplayın.</p></div>
@@ -382,7 +404,7 @@ html.intro,html.intro body{overflow:hidden}
 
 <section class="band alt" id="kredi">
  <div class="wrap">
-  <h2>Kredi taksiti hesaplama</h2>
+  <p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg>Kredi</p><h2>Kredi taksiti hesaplama</h2>
   <p class="lead">Bir araç seçin ya da fiyat girin; peşinat ve vadeye göre yaklaşık aylık taksiti görün.</p>
   <div class="calc">
    <div class="ci">
@@ -407,7 +429,7 @@ html.intro,html.intro body{overflow:hidden}
 <section class="band sell" id="sat">
  <div class="wrap">
   <div>
-   <h2>Aracınızı satın ya da takas edin</h2>
+   <p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>Aracını sat</p><h2>Aracınızı satın ya da takas edin</h2>
    <p class="lead">Marka, model ve kilometreyi yazın; fiyat teklifimizi WhatsApp'tan iletelim. Takas düşünüyorsanız almak istediğiniz aracı nota ekleyin.</p>
   </div>
   <form id="sell" novalidate>
