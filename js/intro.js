@@ -11,26 +11,26 @@ const MOVE=380,HOLD=400,STEP=MOVE+HOLD,A0=450,N=B.length,LAST=A0+(N-1)*STEP,CV=L
 const SND={ctx:null,out:null,noise:null,muted:false};
 try{SND.muted=localStorage.getItem('gk-snd')==='0'}catch(e){}
 const actx=()=>{if(SND.ctx)return SND.ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
- const c=new C(),comp=c.createDynamicsCompressor(),g=c.createGain();comp.threshold.value=-18;comp.ratio.value=4;g.gain.value=.55;comp.connect(g);g.connect(c.destination);
+ const c=new C(),comp=c.createDynamicsCompressor(),g=c.createGain();comp.threshold.value=-14;comp.ratio.value=3;g.gain.value=1.6;comp.connect(g);g.connect(c.destination);
  const len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
  SND.ctx=c;SND.out=comp;SND.noise=b;return c};
 const live=()=>{const c=SND.ctx;return c&&c.state==='running'&&!SND.muted};
 const noiseSrc=(c)=>{const n=c.createBufferSource();n.buffer=SND.noise;n.loop=true;n.loopStart=Math.random();return n};
-const whoosh=(dur=.5,lvl=.22,lo=350,hi=2400,pan=true)=>{if(!live())return;const c=SND.ctx,t=c.currentTime;
- const n=noiseSrc(c),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.Q.value=1.1;
+const whoosh=(dur=.5,lvl=.5,lo=500,hi=3200,pan=true)=>{if(!live())return;const c=SND.ctx,t=c.currentTime;
+ const n=noiseSrc(c),bp=c.createBiquadFilter(),g=c.createGain();bp.type='bandpass';bp.Q.value=.8;
  bp.frequency.setValueAtTime(lo,t);bp.frequency.exponentialRampToValueAtTime(hi,t+dur*.45);bp.frequency.exponentialRampToValueAtTime(lo*1.4,t+dur);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(lvl,t+dur*.4);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  let node=g;if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.setValueAtTime(.7,t);p.pan.linearRampToValueAtTime(-.7,t+dur);g.connect(p);node=p}
  n.connect(bp);bp.connect(g);node.connect(SND.out);n.start(t);n.stop(t+dur+.05)};
 const rumble=()=>{if(!live())return;const c=SND.ctx,t=c.currentTime,D=1.6;
  // filtered noise swell
- const n=noiseSrc(c),lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(90,t);lp.frequency.exponentialRampToValueAtTime(420,t+.25);lp.frequency.exponentialRampToValueAtTime(70,t+D);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.18);g.gain.exponentialRampToValueAtTime(.0001,t+D);n.connect(lp);lp.connect(g);g.connect(SND.out);n.start(t);n.stop(t+D+.05);
+ const n=noiseSrc(c),lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(300,t);lp.frequency.exponentialRampToValueAtTime(1400,t+.2);lp.frequency.exponentialRampToValueAtTime(160,t+D);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.15);g.gain.exponentialRampToValueAtTime(.0001,t+D);n.connect(lp);lp.connect(g);g.connect(SND.out);n.start(t);n.stop(t+D+.05);
  // sub drop
- const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(38,t+.9);
- og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.5,t+.03);og.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(og);og.connect(SND.out);o.start(t);o.stop(t+1.25);
+ const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(55,t+.9);
+ og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.7,t+.03);og.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(og);og.connect(SND.out);o.start(t);o.stop(t+1.25);
  // airy tail
- setTimeout(()=>whoosh(.9,.08,250,1100,false),60)};
+ setTimeout(()=>whoosh(.9,.22,400,1600,false),60)};
 const sndBtn=()=>{const b=$('isnd');if(!b)return;const on=live();b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Sesi kapat':'Sesi aç';b.classList.toggle('off',!on)};
 const sndToggle=()=>{const c=actx();if(!c)return;
  if(c.state!=='running'||SND.muted){SND.muted=false;c.resume().then(sndBtn,sndBtn)}else{SND.muted=true;sndBtn()}
@@ -115,7 +115,7 @@ const run=async()=>{
  if(!ok())return;
  window.gkIntro=2;T.fit();
  {const c=actx();if(c&&c.state!=='running'&&!SND.muted)c.resume().then(sndBtn,sndBtn);sndBtn();setTimeout(sndBtn,300)}
- const cues=[[0,()=>whoosh(.55,.16)]];for(let i=1;i<N;i++)cues.push([A0+(i-1)*STEP+HOLD-40,()=>whoosh(.5,.2)]);cues.push([CV+80,()=>whoosh(.85,.24,220,1800)],[EM+260,rumble]);let cue=0;
+ const cues=[[0,()=>whoosh(.55,.4)]];for(let i=1;i<N;i++)cues.push([A0+(i-1)*STEP+HOLD-40,()=>whoosh(.5,.5)]);cues.push([CV+80,()=>whoosh(.85,.6,300,2400)],[EM+260,rumble]);let cue=0;
  const bn=$('ibn'),L=$('ilogo');let last=-1;
  I.querySelector('.iline b').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:LIFT,fill:'both'});
  $('ic').animate([{opacity:0},{opacity:1}],{duration:500,fill:'both'});
