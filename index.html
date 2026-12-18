@@ -344,6 +344,95 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
 #isnd .x{display:none}#isnd.off .x{display:inline}#isnd.off .w1,#isnd.off .w2{display:none}
 #isnd.off{border-color:#ef4444;background:rgba(239,68,68,.15)}
 @media(max-width:480px){#isnd span{display:none}#isnd{padding:0 12px}}
+
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);margin-bottom:40px;box-shadow:0 24px 48px -28px rgba(15,23,42,.45);position:relative}
+.feat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,rgba(220,38,38,.7),transparent 35%,transparent 65%,rgba(220,38,38,.45));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.feat .fp{position:relative;display:grid;grid-template-rows:auto auto;align-content:start;gap:6px;padding:6px;background:var(--alt);border:0;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.feat .fp>img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:9px;display:block;transition:transform .6s var(--ease)}
+.feat .fp:hover>img{transform:scale(1.02)}
+.feat .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.feat .ft img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.feat .fb{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.feat .fk{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font:700 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--redt);padding:7px 11px;border-radius:999px;background:rgba(220,38,38,.1)}
+.feat .fk svg{width:14px;height:14px}
+.feat h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;display:flex;align-items:center;gap:12px}
+.feat h3 .bl{width:54px;height:54px;flex:none;margin:-8px -4px -8px -8px}
+.feat .fd{color:var(--mute);margin:0}
+.feat .price{font-size:clamp(28px,3vw,38px);margin-top:4px}
+.feat .acts{grid-template-columns:1fr 1fr;margin-top:auto}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .15s}
+.ghost:hover{border-color:var(--ink)}.ghost:active{transform:scale(.97)}.ghost svg{width:18px;height:18px}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat .fp>img{aspect-ratio:4/3}}
+/* badges */
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.badges li{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:4px 9px 4px 7px;border-radius:6px;background:var(--alt);color:var(--ink);border:1px solid var(--line)}
+.badges li svg{width:14px;height:14px;flex:none;color:#16a34a}
+.badges li.r svg{color:var(--red)}
+/* card picture as button */
+button.pic{border:0;padding:0;width:100%;cursor:zoom-in;font:inherit;color:inherit}
+.pic .cnt2{position:absolute;right:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.72);color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;backdrop-filter:blur(6px)}
+.pic .cnt2 svg{width:14px;height:14px}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.35));opacity:0;transition:opacity .35s var(--ease)}
+.car:hover .pic::after{opacity:1}
+.car{position:relative}
+.car::before{content:"";position:absolute;inset:-1px;border-radius:11px;padding:1px;background:linear-gradient(140deg,rgba(220,38,38,.8),transparent 40%,transparent 70%,rgba(220,38,38,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s var(--ease);pointer-events:none;z-index:2}
+.car:hover::before{opacity:1}
+.car:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(15,23,42,.45)}
+.car:hover .pic img{transform:scale(1.06)}
+.ilan{background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left}
+.btn{transition:transform .15s var(--ease),background .2s,box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+/* modal */
+dialog.dt{width:min(1120px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -20px rgba(2,6,23,.6);overflow:hidden}
+dialog.dt::backdrop{background:rgba(2,6,23,.72);backdrop-filter:blur(6px)}
+dialog.dt[open]{animation:dtin .35s var(--ease)}
+@keyframes dtin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.dt .dw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);max-height:calc(100dvh - 24px)}
+.dt .dg{background:#0b1017;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dt .stage{position:relative;aspect-ratio:4/3;overflow:hidden;touch-action:pan-y}
+.dt .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s var(--ease)}
+.dt .nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0f172a;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,background .2s}
+.dt .nav:hover{background:#fff}.dt .nav:active{transform:scale(.94)}
+.dt .nav svg{width:22px;height:22px}
+.dt .prev{left:12px}.dt .next{right:12px}
+.dt .idx{position:absolute;left:12px;bottom:12px;background:rgba(15,23,42,.75);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+.dt .thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:thin}
+.dt .thumbs button{flex:none;width:84px;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;opacity:.6;transition:opacity .2s,border-color .2s}
+.dt .thumbs button[aria-current=true]{border-color:var(--red);opacity:1}
+.dt .thumbs button:hover{opacity:1}
+.dt .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dt .di{padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.dt .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dt h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;display:flex;align-items:center;gap:10px}
+.dt h3 .bl{width:48px;height:48px;flex:none;margin:-6px -2px -6px -6px}
+.dt .yr{color:var(--mute);font-size:15px;margin-top:4px}
+.dt .x2{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.dt .x2:hover{border-color:var(--ink)}.dt .x2 svg{width:20px;height:20px}
+.dt .price{font-size:34px;margin:0}
+.dt dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+.dt dl>*{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;margin:0}
+.dt dt{color:var(--mute);padding-right:16px}.dt dd{font-weight:600;text-align:right}
+.dt .da{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.dt .da .btn{grid-column:1/-1}
+.dt .src{font-size:13px;color:var(--mute);margin:0}
+.dt .src a{color:var(--redt);font-weight:600}
+@media(max-width:860px){dialog.dt{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.dt .dw{grid-template-columns:1fr;max-height:100dvh;overflow-y:auto}.dt .di{overflow:visible;padding:20px 18px 28px}.dt .x2{position:fixed;top:10px;right:10px;z-index:3;background:rgba(255,255,255,.92);color:#0f172a;border:0}}
+/* instagram */
+.ig .head{align-items:end}
+.ig .igh{display:inline-flex;align-items:center;gap:10px;font:700 20px Inter,sans-serif;color:var(--ink);text-decoration:none}
+.ig .igh svg{width:26px;height:26px}
+.iggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.iggrid a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:10px;background:var(--alt)}
+.iggrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.iggrid a::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(220,38,38,.55),rgba(15,23,42,.55));opacity:0;transition:opacity .35s var(--ease)}
+.iggrid a span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:0;z-index:1;transition:opacity .35s var(--ease),transform .35s var(--ease);transform:scale(.85)}
+.iggrid a span svg{width:34px;height:34px}
+.iggrid a:hover img{transform:scale(1.08)}.iggrid a:hover::after,.iggrid a:hover span{opacity:1}.iggrid a:hover span{transform:none}
+@media(max-width:860px){.iggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.filters{grid-template-columns:minmax(0,2fr) repeat(6,minmax(0,1fr))}
+.fclear{background:none;border:0;padding:0 0 0 12px;color:var(--redt);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;min-height:24px}
+@media(prefers-reduced-motion:reduce){dialog.dt[open]{animation:none}.car:hover,.car:hover .pic img,.iggrid a:hover img,.feat .fp:hover>img{transform:none}}
 </style>
 </head>
 <body>
@@ -416,12 +505,14 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
   <div class="head">
    <div><p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M4 13l2-5h12l2 5v4H4z"/><circle cx="8" cy="14.5" r=".8" fill="currentColor"/><circle cx="16" cy="14.5" r=".8" fill="currentColor"/></svg>Araçlar</p><h2>Stoktaki araçlar</h2><p class="lead">Süzün, en fazla üç aracı karşılaştırın, beğendiğinizi tek dokunuşla WhatsApp'tan sorun.</p></div>
   </div>
+  <div id="feat"></div>
   <div class="filters">
    <div class="q"><label for="q">Ara</label><input id="q" type="search" placeholder="Marka, model ya da paket"></div>
    <div><label for="fm">Marka</label><select id="fm"><option value="">Tümü</option></select></div>
    <div><label for="fk">Kasa</label><select id="fk"><option value="">Tümü</option></select></div>
    <div><label for="ff">Yakıt</label><select id="ff"><option value="">Tümü</option></select></div>
    <div><label for="fv">Vites</label><select id="fv"><option value="">Tümü</option></select></div>
+   <div><label for="fb">Bütçe</label><select id="fb"><option value="">Tümü</option><option value="b1">1.000.000 TL'ye kadar</option><option value="b2">1.000.000 – 1.300.000 TL</option><option value="b3">1.300.000 TL ve üstü</option></select></div>
    <div><label for="fs">Sırala</label><select id="fs"><option value="">Son eklenen</option><option value="pa">Fiyat: düşükten</option><option value="pd">Fiyat: yüksekten</option><option value="km">Kilometre: az</option><option value="yr">Model yılı: yeni</option></select></div>
   </div>
   <p class="count" aria-live="polite"><span id="count"></span><span id="cmpn"></span></p>
@@ -511,6 +602,16 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
   </form>
  </div>
 </section>
+<section class="band alt ig" id="instagram">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>Instagram</p><h2>Galeriden kareler</h2><p class="lead">Araçlarımızı Instagram'da da paylaşıyoruz. Yeni gelenleri kaçırmamak için bizi takip edin.</p></div>
+   <a class="igh" href="https://www.instagram.com/gokauto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>@gokauto</a>
+  </div>
+  <div class="iggrid" id="iggrid"></div>
+ </div>
+</section>
+
 </main>
 
 <footer class="band">
@@ -528,6 +629,16 @@ main>.band:not(.hero)+.band:not(.alt):not(.hero){border-top:1px solid var(--line
  <a class="maps" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Yol tarifi</a>
 </nav>
 
+
+<dialog class="dt" id="dt" aria-labelledby="dtt">
+ <div class="dw">
+  <div class="dg">
+   <div class="stage" id="dstage"><img id="dimg" alt=""><button class="nav prev" type="button" id="dprev" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nav next" type="button" id="dnext" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="idx num" id="didx"></span></div>
+   <div class="thumbs" id="dthumbs"></div>
+  </div>
+  <div class="di" id="dinfo"></div>
+ </div>
+</dialog>
 <script type="module" src="js/intro.js?v=3"></script>
 <script>
 {
@@ -540,15 +651,20 @@ const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 
 const LOGOS=['mercedes-benz','bmw','audi','volkswagen','toyota','hyundai','renault','fiat'],logo=m=>{const k=String(m).toLowerCase().replace(/[^a-z]+/g,'-');return LOGOS.includes(k)?`<img class="bl" src="img/brand/${k}.png" alt="${esc(m)} logosu" width="256" height="256" loading="lazy">`:''};
 const cars=[
- {id:'1350815467',y:2018,m:'Toyota',n:'Corolla 1.6 Life',km:107000,f:'Benzin + LPG',v:'Manuel',p:1295000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-life-107.000-km-lpg-li-1350815467/detay'},
- {id:'1350441755',y:2018,m:'Toyota',n:'Corolla 1.6 Touch',km:111000,f:'Benzin + LPG',v:'Manuel',p:1320000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-touch-prins-lpg-li-1350441755/detay'},
- {id:'1355898422',y:2010,m:'Volkswagen',n:'Polo 1.4 Comfortline',km:171000,f:'Benzin',v:'Manuel',p:785000,k:'Hatchback',c:'#eef0f2',col:'Beyaz',hp:85,cc:1390,cond:'Boyasız',url:'https://www.sahibinden.com/ilan/vasita-otomobil-volkswagen-boyasiz-vw-polo-2010-comfortline-171.000-km-1355898422/detay'},
- {id:'1355721479',y:2011,m:'Volkswagen',n:'Polo 1.4 Comfortline',km:168000,f:'Benzin + LPG',v:'Manuel',p:825000,k:'Hatchback',c:'#b5bbc2',col:'Gümüş Gri',hp:85,cc:1390,cond:'Boyasız · Tramersiz',url:'https://www.sahibinden.com/ilan/vasita-otomobil-volkswagen-boyasiz-tramersiz-vw-polo-2011-168.000-km-ekstrali-prins-lpg-1355721479/detay'},
- {id:'1354530007',y:2019,m:'Toyota',n:'Corolla 1.6 Flame X-Pack',km:129000,f:'Benzin + LPG',v:'Manuel',p:1525000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız',url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-flame-x-pack-2019-kablosz-sarj-plusbrc-lpg-plussunroof-129.000km-1354530007/detay'},
- {id:'1348357690',y:2018,m:'Toyota',n:'Corolla 1.6 Life',km:111000,f:'Benzin + LPG',v:'Manuel',p:1285000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-life-111.000-km-lpg-li-1348357690/detay'},
- {id:'1346808154',y:2016,m:'Toyota',n:'Yaris 1.33 Style Skypack',km:118000,f:'Benzin',v:'Otomatik',p:1195000,k:'Hatchback',c:'#c62a1f',col:'Kırmızı',hp:99,cc:1329,cond:'Boyasız · Tramersiz',url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2016-style-sykpack-cam-tavan-plusdijital-klima-1346808154/detay'}
+ {id:'1350815467',y:2018,m:'Toyota',n:'Corolla 1.6 Life',km:107000,f:'Benzin + LPG',v:'Manuel',p:1295000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-life-107.000-km-lpg-li-1350815467/detay'},
+ {id:'1350441755',y:2018,m:'Toyota',n:'Corolla 1.6 Touch',km:111000,f:'Benzin + LPG',v:'Manuel',p:1320000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-touch-prins-lpg-li-1350441755/detay'},
+ {id:'1355898422',y:2010,m:'Volkswagen',n:'Polo 1.4 Comfortline',km:171000,f:'Benzin',v:'Manuel',p:785000,k:'Hatchback',c:'#eef0f2',col:'Beyaz',hp:85,cc:1390,cond:'Boyasız',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-volkswagen-boyasiz-vw-polo-2010-comfortline-171.000-km-1355898422/detay'},
+ {id:'1355721479',y:2011,m:'Volkswagen',n:'Polo 1.4 Comfortline',km:168000,f:'Benzin + LPG',v:'Manuel',p:825000,k:'Hatchback',c:'#b5bbc2',col:'Gümüş Gri',hp:85,cc:1390,cond:'Boyasız · Tramersiz',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-volkswagen-boyasiz-tramersiz-vw-polo-2011-168.000-km-ekstrali-prins-lpg-1355721479/detay'},
+ {id:'1354530007',y:2019,m:'Toyota',n:'Corolla 1.6 Flame X-Pack',km:129000,f:'Benzin + LPG',v:'Manuel',p:1525000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-flame-x-pack-2019-kablosz-sarj-plusbrc-lpg-plussunroof-129.000km-1354530007/detay'},
+ {id:'1348357690',y:2018,m:'Toyota',n:'Corolla 1.6 Life',km:111000,f:'Benzin + LPG',v:'Manuel',p:1285000,k:'Sedan',c:'#eef0f2',col:'Beyaz',hp:132,cc:1598,cond:'Boyasız · Tramersiz',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2018-corolla-life-111.000-km-lpg-li-1348357690/detay'},
+ {id:'1346808154',y:2016,m:'Toyota',n:'Yaris 1.33 Style Skypack',km:118000,f:'Benzin',v:'Otomatik',p:1195000,k:'Hatchback',c:'#c62a1f',col:'Kırmızı',hp:99,cc:1329,cond:'Boyasız · Tramersiz',g:8,url:'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-boyasiz-tramersiz-2016-style-sykpack-cam-tavan-plusdijital-klima-1346808154/detay'}
 ];
 const name=c=>`${c.y} ${c.m} ${c.n}`;
+const FEAT='1354530007',FEATD='Sunroof, kablosuz şarj ve BRC LPG ile donanımlı; boyasız. Stoktaki en yeni aracımız.';
+const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
+const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const badges=(c,all)=>{const b=String(c.cond||'').split('·').map(x=>x.trim()).filter(Boolean).map(t=>`<li>${ck}${esc(t)}</li>`);const g=['Takasa uygun','Krediye uygun'];if(all)g.push('Noter işlemi galeride');return `<ul class="badges">${b.join('')}${g.map(t=>`<li class="r">${ck}${t}</li>`).join('')}</ul>`};
+const ph=(c,n,t)=>c.g?`img/g/${c.id}-${n}${t?'t':''}.jpg`:`img/${c.id}.jpg`;
 const opts=(id,k)=>$(id).insertAdjacentHTML('beforeend',[...new Set(cars.map(c=>c[k]))].sort((a,b)=>a.localeCompare(b,'tr')).map(v=>`<option>${esc(v)}</option>`).join(''));
 opts('fm','m');opts('fk','k');opts('ff','f');opts('fv','v');
 $('stok').textContent=cars.length+' araç';
@@ -560,11 +676,13 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 const draw=()=>{
  const q=$('q').value.trim().toLocaleLowerCase('tr'),f={m:$('fm').value,k:$('fk').value,f:$('ff').value,v:$('fv').value};
- let r=cars.filter(c=>(!q||(c.m+' '+c.n).toLocaleLowerCase('tr').includes(q))&&Object.entries(f).every(([k,v])=>!v||c[k]===v));
+ const bd=$('fb').value,inB=p=>!bd||(bd==='b1'?p<=1000000:bd==='b2'?p>1000000&&p<1300000:p>=1300000);
+ let r=cars.filter(c=>(!q||(c.m+' '+c.n).toLocaleLowerCase('tr').includes(q))&&Object.entries(f).every(([k,v])=>!v||c[k]===v)&&inB(c.p));
  const so={pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,km:(a,b)=>a.km-b.km,yr:(a,b)=>b.y-a.y}[$('fs').value];
  if(so)r=[...r].sort(so);
- $('count').textContent=r.length+' araç listeleniyor';
- $('list').innerHTML=r.length?r.map(c=>{const on=pick.has(c.id);return `<article class="car"><a class="pic" href="${esc(c.url)}" tabindex="-1" aria-hidden="true">${c.cond?`<span class="tag">${esc(c.cond)}</span>`:''}<img src="img/${c.id}.jpg" alt="" loading="lazy" width="1000" height="750"></a><div class="cb"><div><h3>${logo(c.m)}<span>${esc(c.m)} ${esc(c.n)}</span></h3><div class="spec num">${c.y} · ${c.km.toLocaleString('tr-TR')} km · ${esc(c.f)} · ${esc(c.v)} · ${esc(c.col)}</div><a class="ilan" href="${esc(c.url)}">İlanı ve fotoğrafları gör</a></div><div class="price num">${tl(c.p)}</div><div class="acts"><a class="btn" href="${esc(wa(`Merhaba, ${name(c)} ilanınız hakkında bilgi almak istiyorum.`))}">WhatsApp'tan sor</a><button class="cmp" type="button" data-id="${c.id}" aria-pressed="${on}">${svg(on?'ok':'plus')}Karşılaştır</button></div></div></article>`}).join(''):'<div class="empty">Bu seçimlere uyan araç yok. Süzgeçleri değiştirin ya da WhatsApp\'tan aradığınız aracı yazın.</div>';
+ const fon=q||bd||Object.values(f).some(Boolean);
+ $('count').innerHTML=r.length+' araç listeleniyor'+(fon?'<button class="fclear" type="button">Filtreleri temizle</button>':'');
+ $('list').innerHTML=r.length?r.map(c=>{const on=pick.has(c.id);return `<article class="car"><button class="pic" type="button" data-open="${c.id}" aria-label="${esc(name(c))} fotoğraflarını ve detaylarını aç">${c.cond?`<span class="tag">${esc(c.cond)}</span>`:''}<img src="img/${c.id}.jpg" alt="" loading="lazy" width="1000" height="750">${c.g?`<span class="cnt2">${cam}${c.g}</span>`:''}</button><div class="cb"><div><h3>${logo(c.m)}<span>${esc(c.m)} ${esc(c.n)}</span></h3><div class="spec num">${c.y} · ${c.km.toLocaleString('tr-TR')} km · ${esc(c.f)} · ${esc(c.v)} · ${esc(c.col)}</div><ul class="badges"><li class="r">${ck}Takas</li><li class="r">${ck}Kredi</li></ul><button class="ilan" type="button" data-open="${c.id}">Detayları ve fotoğrafları gör</button></div><div class="price num">${tl(c.p)}</div><div class="acts"><a class="btn" href="${esc(wa(`Merhaba, ${name(c)} ilanınız hakkında bilgi almak istiyorum.`))}">WhatsApp'tan sor</a><button class="cmp" type="button" data-id="${c.id}" aria-pressed="${on}">${svg(on?'ok':'plus')}Karşılaştır</button></div></div></article>`}).join(''):'<div class="empty">Bu seçimlere uyan araç yok. Süzgeçleri değiştirin ya da WhatsApp\'tan aradığınız aracı yazın.</div>';
  drawCmp();
 };
 const drawCmp=()=>{
@@ -579,12 +697,45 @@ const drawCmp=()=>{
   row('Fiyat',c=>tl(c.p),c=>c.p===bp)+row('Model yılı',c=>c.y,c=>c.y===by)+row('Kilometre',c=>c.km.toLocaleString('tr-TR')+' km',c=>c.km===bk)+row('Kasa',c=>esc(c.k))+row('Yakıt',c=>esc(c.f))+row('Vites',c=>esc(c.v))+row('Motor',c=>c.hp+' hp · '+c.cc+' cc',c=>c.hp===Math.max(...sel.map(x=>x.hp)))+row('Renk',c=>esc(c.col))+row('Boya / tramer',c=>esc(c.cond))+'</tbody>';
 };
 document.addEventListener('click',e=>{
+ if(e.target.closest('.fclear')){['q','fm','fk','ff','fv','fb','fs'].forEach(i=>$(i).value='');draw();return}
+ const o=e.target.closest('[data-open]');if(o){openCar(o.dataset.open,+(o.dataset.n||0));return}
  const b=e.target.closest('.cmp,.x');if(!b)return;
  const id=b.dataset.id;warn='';
  if(pick.has(id))pick.delete(id);else if(pick.size<3)pick.add(id);else warn='En fazla üç araç karşılaştırılabilir.';
  draw();
 });
-['q','fm','fk','ff','fv','fs'].forEach(i=>{$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+['q','fm','fk','ff','fv','fb','fs'].forEach(i=>{$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+/* detail dialog */
+const D=$('dt');let cur=null,ci=0,lastFocus=null;
+const show=i=>{if(!cur)return;const n=cur.g||1;ci=(i+n)%n;const im=$('dimg');im.style.opacity=0;const src=ph(cur,ci+1);const pre=new Image();pre.onload=pre.onerror=()=>{im.src=src;im.alt=`${name(cur)}, fotoğraf ${ci+1}/${n}`;im.style.opacity=1};pre.src=src;
+ $('didx').textContent=(ci+1)+' / '+n;$('dthumbs').querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-current',k===ci);if(k===ci)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ $('dprev').hidden=$('dnext').hidden=n<2};
+const openCar=(id,n=0)=>{const c=cars.find(x=>x.id===id);if(!c)return;cur=c;lastFocus=document.activeElement;
+ const k=c.g||1;$('dthumbs').innerHTML=k>1?Array.from({length:k},(_,i)=>`<button type="button" data-i="${i}" aria-label="Fotoğraf ${i+1}"><img src="${ph(c,i+1,1)}" alt="" loading="lazy" width="220" height="165"></button>`).join(''):'';
+ $('dinfo').innerHTML=`<div class="dh"><div><h3 id="dtt">${logo(c.m)}<span>${esc(c.m)} ${esc(c.n)}</span></h3><div class="yr num">${c.y} model · ${c.km.toLocaleString('tr-TR')} km</div></div><button class="x2" type="button" id="dclose" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p class="price num">${tl(c.p)}</p>${badges(c,1)}
+ <dl><dt>Model yılı</dt><dd class="num">${c.y}</dd><dt>Kilometre</dt><dd class="num">${c.km.toLocaleString('tr-TR')} km</dd><dt>Yakıt</dt><dd>${esc(c.f)}</dd><dt>Vites</dt><dd>${esc(c.v)}</dd><dt>Kasa</dt><dd>${esc(c.k)}</dd><dt>Motor</dt><dd class="num">${c.hp} hp · ${c.cc} cc</dd><dt>Renk</dt><dd>${esc(c.col)}</dd><dt>Boya / tramer</dt><dd>${esc(c.cond||'Sorunuz')}</dd></dl>
+ <div class="da"><a class="btn" href="${esc(wa(`Merhaba, ${name(c)} ilanınız hakkında bilgi almak istiyorum.`))}">WhatsApp'tan sor</a><a class="ghost" href="tel:+905492361141">Hemen ara</a><a class="ghost" href="#kredi" data-kredi="${c.id}">Taksit hesapla</a></div>
+ <p class="src">Tüm fotoğraflar ve ilan açıklaması: <a href="${esc(c.url)}" target="_blank" rel="noopener">Sahibinden ilanı</a></p>`;
+ $('dclose').onclick=()=>D.close();
+ D.showModal();show(n);$('dclose').focus()};
+$('dprev').onclick=()=>show(ci-1);$('dnext').onclick=()=>show(ci+1);
+$('dthumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+D.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
+D.addEventListener('click',e=>{if(e.target===D)D.close();const k=e.target.closest('[data-kredi]');if(k){$('cc').value=k.dataset.kredi;$('cc').dispatchEvent(new Event('change'));D.close()}});
+D.addEventListener('close',()=>{document.documentElement.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})});
+D.addEventListener('toggle',()=>{if(D.open)document.documentElement.style.overflow='hidden'});
+{let x0=null;const st=$('dstage');st.addEventListener('pointerdown',e=>{x0=e.clientX});st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)show(ci+(dx<0?1:-1))})}
+
+/* featured */
+{const c=cars.find(x=>x.id===FEAT);if(c){$('feat').innerHTML=`<article class="feat"><button class="fp" type="button" data-open="${c.id}" aria-label="${esc(name(c))} fotoğraflarını aç"><img src="${ph(c,1)}" alt="${esc(name(c))}" loading="lazy" width="1000" height="750"><span class="ft">${[2,3,4,5].map(n=>`<img src="${ph(c,n,1)}" alt="" loading="lazy" width="220" height="165">`).join('')}</span></button>
+ <div class="fb"><span class="fk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Haftanın aracı</span>
+ <h3>${logo(c.m)}<span>${esc(c.m)} ${esc(c.n)}</span></h3><p class="spec num">${c.y} · ${c.km.toLocaleString('tr-TR')} km · ${esc(c.f)} · ${esc(c.v)} · ${esc(c.col)}</p><p class="fd">${esc(FEATD)}</p>${badges(c)}
+ <p class="price num">${tl(c.p)}</p><div class="acts"><button class="ghost" type="button" data-open="${c.id}">${cam}Fotoğraflar ve detay</button><a class="btn" href="${esc(wa(`Merhaba, ${name(c)} ilanınız hakkında bilgi almak istiyorum.`))}">WhatsApp'tan sor</a></div></div></article>`}}
+
+/* instagram strip */
+$('iggrid').innerHTML=[['1354530007',1],['1346808154',1],['1355721479',2],['1350815467',3],['1355898422',1],['1350441755',2]].map(([id,n])=>{const c=cars.find(x=>x.id===id);return `<a href="https://www.instagram.com/gokauto/" target="_blank" rel="noopener" aria-label="Instagram'da Gök Auto"><img src="img/g/${id}-${n}.jpg" alt="${esc(name(c))}" loading="lazy" width="1000" height="750"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg></span></a>`}).join('');
+
 draw();
 
 /* calculator */
